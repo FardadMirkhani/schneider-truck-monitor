@@ -6,6 +6,7 @@ SITE = "https://schneider.com"
 SEARCH = SITE + "/used-equipment/semi-trucks-for-sale?keyword=Freightliner&sort=newest&page=10"  # newest 100
 DETAIL = SITE + "/used-equipment/semi-trucks-for-sale/{}"
 MAX_MILES = 420_000
+ROOF = "raised roof"  # only 72" Raised Roof sleepers ("" = any 72" roof, incl. Extra-Tall)
 SEEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seen.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
@@ -120,7 +121,7 @@ def main():
     if os.environ.get("TEST_ALERT") == "true":
         # Send one sample text for the newest truck already on the site that matches, to prove alerts work.
         for t in next_data(get(SEARCH))["props"]["pageProps"]["resultsResponse"]["results"]:
-            if t.get("SleeperSize") == 72 and (t.get("Mileage") or 10**9) < MAX_MILES:
+            if t.get("SleeperSize") == 72 and ROOF in ((t.get("SleeperType") or "") + " " + (t.get("Title") or "")).lower():
                 color = color_of(t["StockNumber"])
                 if "white" in color.lower():
                     if not send_sms(f"TEST - NEW TRUCK LISTED - MILEAGE: {t['Mileage']:,}\n{t['Year']} Freightliner {t['ModelName']} 72in, {color}\n{DETAIL.format(t['StockNumber'])}"):
@@ -140,6 +141,7 @@ def main():
             continue
         ok = ("freightliner" in (t.get("ManufacturerName") or "").lower()
               and t.get("SleeperSize") == 72
+              and ROOF in ((t.get("SleeperType") or "") + " " + (t.get("Title") or "")).lower().replace("-", " ")
               and (t.get("Mileage") or 10**9) < MAX_MILES)
         color = color_of(stock) if ok else ""
         rec = {"year": t.get("Year"), "model": t.get("ModelName"), "miles": t.get("Mileage"),
@@ -156,7 +158,7 @@ def main():
             seen[stock] = rec
             continue
         price = f"${t['Price']:,.0f}" if t.get("Price") else "price n/a"
-        sent = send_sms(f"{head}\n{t.get('Year')} Freightliner {t.get('ModelName')} 72in, {color or '?'}, {price}, "
+        sent = send_sms(f"{head}\n{t.get('Year')} Freightliner {t.get('ModelName')} 72in raised roof, {color or '?'}, {price}, "
                  f"{t.get('City')}, {t.get('StateAbbreviation')}\n{DETAIL.format(stock)}")
         if sent:
             seen[stock] = rec
