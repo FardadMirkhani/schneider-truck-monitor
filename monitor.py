@@ -6,7 +6,7 @@ SITE = "https://schneider.com"
 SEARCH = SITE + "/used-equipment/semi-trucks-for-sale?keyword=Freightliner&sort=newest&page=10"  # newest 100
 DETAIL = SITE + "/used-equipment/semi-trucks-for-sale/{}"
 MAX_MILES = 420_000
-ROOF = ""  # any 72" sleeper roof (Raised Roof or Extra-Tall); set to "raised roof" to narrow
+ROOF = "raised roof"  # only 72" Raised Roof sleepers; "Extra Tall" ones are lower-roof cabs even when listed as 72"
 SEEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seen.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
