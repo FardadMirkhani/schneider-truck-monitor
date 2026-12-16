@@ -6,7 +6,7 @@ SITE = "https://schneider.com"
 SEARCH = SITE + "/used-equipment/semi-trucks-for-sale?keyword=Freightliner&sort=newest&page=10"  # newest 100
 DETAIL = SITE + "/used-equipment/semi-trucks-for-sale/{}"
 MAX_MILES = 420_000
-ROOF = "raised roof"  # only 72" Raised Roof sleepers ("" = any 72" roof, incl. Extra-Tall)
+ROOF = ""  # any 72" sleeper roof (Raised Roof or Extra-Tall); set to "raised roof" to narrow
 SEEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seen.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
@@ -158,7 +158,7 @@ def main():
             seen[stock] = rec
             continue
         price = f"${t['Price']:,.0f}" if t.get("Price") else "price n/a"
-        sent = send_sms(f"{head}\n{t.get('Year')} Freightliner {t.get('ModelName')} 72in raised roof, {color or '?'}, {price}, "
+        sent = send_sms(f"{head}\n{t.get('Year')} Freightliner {t.get('ModelName')} 72in, {color or '?'}, {price}, "
                  f"{t.get('City')}, {t.get('StateAbbreviation')}\n{DETAIL.format(stock)}")
         if sent:
             seen[stock] = rec
