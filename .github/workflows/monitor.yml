@@ -1,0 +1,31 @@
+name: Schneider truck monitor
+on:
+  schedule:
+    - cron: "*/10 11-12,16-18 * * *"   # every 10 min around the daily posting window
+    - cron: "0 0-10,13-15,19-23 * * *"  # hourly the rest of the day
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test text for a truck that is already listed"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: monitor
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 monitor.py
+        env:
+          EZTEXTING_USERNAME: ${{ secrets.EZTEXTING_USERNAME }}
+          EZTEXTING_PASSWORD: ${{ secrets.EZTEXTING_PASSWORD }}
+          ALERT_PHONE: ${{ secrets.ALERT_PHONE }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+      - name: Save seen listings
+        run: |
+          git config user.name "truck-monitor"; git config user.email "actions@users.noreply.github.com"
+          git add seen.json
+          git diff --cached --quiet || (git commit -m "Update seen listings" && git push)
