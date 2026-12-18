@@ -159,7 +159,7 @@ def main():
             continue
         price = f"${t['Price']:,.0f}" if t.get("Price") else "price n/a"
         sent = send_sms(f"{head}\n{t.get('Year')} Freightliner {t.get('ModelName')} 72in, {color or '?'}, {price}, "
-                 f"{t.get('City')}, {t.get('StateAbbreviation')}\n{DETAIL.format(stock)}")
+                 f"{t.get('City')}, {t.get('StateAbbreviation')}\nStock #{stock} - Schneider 855-949-2111\n{DETAIL.format(stock)}")
         if sent:
             seen[stock] = rec
             alerts += 1
