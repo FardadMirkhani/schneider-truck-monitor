@@ -161,10 +161,23 @@ def main():
         sent = send_sms(f"{head}\n{t.get('Year')} Freightliner {t.get('ModelName')} 72in, {color or '?'}, {price}, "
                  f"{t.get('City')}, {t.get('StateAbbreviation')}\nStock #{stock} - Schneider 855-949-2111\n{DETAIL.format(stock)}")
         if sent:
+            import datetime
+            rec["alerted_at"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
             seen[stock] = rec
             alerts += 1
         else:
             failed += 1  # not marked seen, so the next run tries again
+    # For trucks we texted about, note when their page goes away (sold / pulled), to see how fast they go.
+    import datetime, urllib.error
+    now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
+    for stock, rec in seen.items():
+        if rec.get("alerted_at") and not rec.get("gone_at"):
+            try:
+                get(DETAIL.format(stock))
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    rec["gone_at"] = now
+                    print(f"stock {stock} page is gone (alerted {rec['alerted_at']})")
     json.dump(seen, open(SEEN_FILE, "w"), indent=1, sort_keys=True)
     print(f"checked {len(results)} listings, {len(seen)} known, {alerts} alerts" + (" (first run: baseline only)" if first_run else ""))
     if failed:
