@@ -118,6 +118,19 @@ def send_sms(text):
 
 
 def main():
+    test_stock = os.environ.get("TEST_STOCK", "").strip()
+    if test_stock:
+        # Send a sample text for one given stock number (any truck), to check the link opens that truck.
+        html = get(DETAIL.format(test_stock))
+        miles = re.search(r'"Mileage":(\d+)', html)
+        color = re.search(r'"Color":"([^"]*)"', html)
+        title = re.search(r'"Year":(\d{4})', html)
+        text = (f"TEST - NEW TRUCK LISTED - MILEAGE: {int(miles.group(1)):,}\n"
+                f"{title.group(1) if title else ''} Freightliner, {color.group(1) if color else '?'}\n"
+                f"Stock #{test_stock} - Schneider 855-949-2111\n{DETAIL.format(test_stock)}")
+        if not send_sms(text):
+            sys.exit("test text failed")
+        return
     if os.environ.get("TEST_ALERT") == "true":
         # Send one sample text for the newest truck already on the site that matches, to prove alerts work.
         for t in next_data(get(SEARCH))["props"]["pageProps"]["resultsResponse"]["results"]:

@@ -9,6 +9,10 @@ on:
         description: "Send a test text for a truck that is already listed"
         type: boolean
         default: false
+      test_stock:
+        description: "Send a test text for this stock number"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency: monitor
@@ -24,6 +28,7 @@ jobs:
           EZ_PASS: ${{ secrets.EZ_PASS }}
           ALERT_PHONE: ${{ secrets.ALERT_PHONE }}
           TEST_ALERT: ${{ inputs.test_alert }}
+          TEST_STOCK: ${{ inputs.test_stock }}
       - name: Save seen listings
         if: always()
         run: |
