@@ -80,6 +80,15 @@
   "sleeper": 72,
   "year": 2022
  },
+ "14077": {
+  "color": "",
+  "created": "2026-12-19T11:14:49.797",
+  "match": false,
+  "miles": 345778,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2022
+ },
  "14079": {
   "color": "White",
   "created": "2026-10-16T11:19:47.713",
@@ -565,6 +574,15 @@
   "model": "Cascadia 126",
   "sleeper": null,
   "year": 2022
+ },
+ "4531": {
+  "color": "",
+  "created": "2026-12-19T11:20:15.977",
+  "match": false,
+  "miles": 651867,
+  "model": "Cascadia",
+  "sleeper": null,
+  "year": 2019
  },
  "4539": {
   "color": "",
