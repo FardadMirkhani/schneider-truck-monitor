@@ -1,6 +1,6 @@
 """Watch Schneider used trucks for new white Freightliner 72" sleepers under 420,000 miles
 and text an alert through EZ Texting."""
-import base64, json, os, re, sys, urllib.request
+import base64, json, os, re, sys, urllib.error, urllib.request
 
 SITE = "https://schneider.com"
 SEARCH = SITE + "/used-equipment/semi-trucks-for-sale?keyword=Freightliner&sort=newest&page=10"  # newest 100
@@ -11,10 +11,23 @@ SEEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seen.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode("utf-8", "replace")
+_OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())  # keeps cookies so redirects settle
+
+
+def get(url, tries=3):
+    import time
+    for i in range(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+        try:
+            with _OPENER.open(req, timeout=60) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code == 404 or i == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if i == tries - 1:
+                raise
+        time.sleep(15)
 
 
 def next_data(html):
@@ -144,9 +157,22 @@ def main():
         return
     first_run = not os.path.exists(SEEN_FILE)
     seen = {} if first_run else json.load(open(SEEN_FILE))
-    results = next_data(get(SEARCH))["props"]["pageProps"]["resultsResponse"]["results"]
-    if not results:
-        raise RuntimeError("no results returned")
+    status_file = os.path.join(os.path.dirname(SEEN_FILE), "status.json")
+    status = json.load(open(status_file)) if os.path.exists(status_file) else {"failures": 0}
+    try:
+        results = next_data(get(SEARCH))["props"]["pageProps"]["resultsResponse"]["results"]
+        if not results:
+            raise RuntimeError("no results returned")
+    except Exception as e:
+        status["failures"] = status.get("failures", 0) + 1
+        json.dump(status, open(status_file, "w"))
+        print(f"Schneider site check failed ({status['failures']} in a row): {type(e).__name__}: {e}")
+        if status["failures"] >= 6:
+            sys.exit("Schneider site has failed 6 checks in a row")
+        return
+    if status.get("failures"):
+        status["failures"] = 0
+        json.dump(status, open(status_file, "w"))
     alerts = failed = 0
     for t in results:
         stock = str(t.get("StockNumber"))
