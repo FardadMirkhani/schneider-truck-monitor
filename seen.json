@@ -1066,6 +1066,7 @@
   "alerted_at": "2026-12-28T20:56Z",
   "color": "White",
   "created": "2026-12-22T11:22:36.247",
+  "gone_at": "2026-12-29T03:29Z",
   "match": true,
   "miles": 365838,
   "model": "Cascadia 126",
