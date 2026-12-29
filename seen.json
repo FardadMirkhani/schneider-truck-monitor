@@ -17,11 +17,29 @@
   "sleeper": null,
   "year": 2021
  },
+ "12960": {
+  "color": "",
+  "created": "2026-12-29T11:16:38.487",
+  "match": false,
+  "miles": 393545,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2021
+ },
  "13499": {
   "color": "White",
   "created": "2026-11-26T11:12:37.06",
   "match": true,
   "miles": 390401,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2021
+ },
+ "13568": {
+  "color": "",
+  "created": "2026-12-29T11:15:41.473",
+  "match": false,
+  "miles": 345629,
   "model": "Cascadia 126",
   "sleeper": 72,
   "year": 2021
@@ -206,6 +224,15 @@
   "sleeper": 72,
   "year": 2024
  },
+ "18807": {
+  "color": "",
+  "created": "2026-12-29T11:13:44.47",
+  "match": false,
+  "miles": 418160,
+  "model": "Cascadia 126",
+  "sleeper": null,
+  "year": 2019
+ },
  "18964": {
   "color": "",
   "created": "2026-10-08T11:23:17.627",
@@ -364,6 +391,24 @@
   "created": "2026-12-22T11:18:26.677",
   "match": false,
   "miles": 387750,
+  "model": "Cascadia 126",
+  "sleeper": 48,
+  "year": 2021
+ },
+ "20706": {
+  "color": "",
+  "created": "2026-12-29T11:14:34.22",
+  "match": false,
+  "miles": 367927,
+  "model": "Cascadia 126",
+  "sleeper": 48,
+  "year": 2021
+ },
+ "20731": {
+  "color": "",
+  "created": "2026-12-29T11:18:02.053",
+  "match": false,
+  "miles": 358531,
   "model": "Cascadia 126",
   "sleeper": 48,
   "year": 2021
@@ -535,6 +580,15 @@
   "created": "2026-09-30T11:24:35.087",
   "match": false,
   "miles": 446603,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2025
+ },
+ "33647": {
+  "color": "",
+  "created": "2026-12-29T11:17:17.863",
+  "match": false,
+  "miles": 512161,
   "model": "Cascadia 126",
   "sleeper": 72,
   "year": 2025
@@ -926,6 +980,16 @@
   "sleeper": null,
   "year": 2022
  },
+ "53851": {
+  "alerted_at": "2026-12-29T19:02Z",
+  "color": "White",
+  "created": "2026-12-29T11:19:53.54",
+  "match": true,
+  "miles": 321875,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2023
+ },
  "53877": {
   "color": "White",
   "created": "2026-12-17T11:13:49.987",
@@ -1044,6 +1108,15 @@
   "sleeper": 72,
   "year": 2023
  },
+ "58101": {
+  "color": "Beige / Tan",
+  "created": "2026-12-29T11:13:27.17",
+  "match": false,
+  "miles": 370526,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2023
+ },
  "58113": {
   "color": "White",
   "created": "2026-12-15T11:14:21.313",
@@ -1069,6 +1142,25 @@
   "gone_at": "2026-12-29T03:29Z",
   "match": true,
   "miles": 365838,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2023
+ },
+ "58138": {
+  "alerted_at": "2026-12-29T19:02Z",
+  "color": "White",
+  "created": "2026-12-29T11:14:19.067",
+  "match": true,
+  "miles": 404370,
+  "model": "Cascadia 126",
+  "sleeper": 72,
+  "year": 2023
+ },
+ "58394": {
+  "color": "",
+  "created": "2026-12-29T11:12:46.73",
+  "match": false,
+  "miles": 437117,
   "model": "Cascadia 126",
   "sleeper": 72,
   "year": 2023
